@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPT Workbook</title>
+<meta name="description" content="CPT Workbook">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f4f7f8; --ink:#1F1F1F; --muted:#5a6a70;
+  --border:#dde5e8; --accent:#4A778B; --accent-ink:#ffffff; --accent-soft:#e8f0f3;
+  --good:#2e7d5b; --shadow:0 1px 3px rgba(31,31,31,.08); --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#12181b; --surface:#1a2226; --surface2:#212c31; --ink:#eef3f4; --muted:#9db2b9;
+  --border:#33434a; --accent:#7fb0c4; --accent-ink:#0e1a1f; --accent-soft:#22333a;
+  --good:#5fc493; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:248px;background:var(--surface2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:40;overflow-y:auto}
+.brand{padding:20px 18px 8px}
+.brand .bname{font-size:19px;font-weight:700;letter-spacing:.2px}
+.brand .btag{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.nav{padding:10px 10px 16px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);font-size:14.5px}
+.nav button:hover{background:var(--accent-soft)}
+.nav button.active{background:var(--accent);color:var(--accent-ink)}
+.nav button .ic{flex:0 0 20px;display:inline-flex}
+.nav button .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--good);opacity:0}
+.nav button.started .dot{opacity:1}
+.nav .navh{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 10px 4px}
+.sidefoot{margin-top:auto;padding:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.sidefoot button{display:flex;align-items:center;gap:9px;background:none;border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:13.5px;background:var(--surface)}
+.sidefoot button:hover{border-color:var(--accent)}
+.main{margin-left:248px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:10px 22px}
+.topbar .vt{font-size:16px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn.icon{padding:6px 8px}
+.content{padding:26px 22px 40px;max-width:880px;width:100%;margin:0 auto;flex:1}
+h1{font-size:27px;line-height:1.25;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 10px}
+h3{font-size:16.5px;margin:20px 0 8px}
+.sub{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+details.key{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:10px 0;box-shadow:var(--shadow)}
+details.key summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none}
+details.key summary::-webkit-details-marker{display:none}
+details.key summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
+details.key[open ] summary::after{content:"\2212"}
+details.key .kb{padding:0 16px 14px;color:var(--ink)}
+details.key .kb p{margin:6px 0}
+label.fl{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+textarea,input[type=text],input[type=date]{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:15px}
+textarea{min-height:74px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--border);font-weight:500}
+.btn.small{padding:6px 13px;font-size:13.5px}
+.btn.danger{background:none;color:#b3261e;border:1px solid var(--border);font-weight:500}
+html[data-theme="dark"] .btn.danger{color:#ff9d94}
+.rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.entryhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entryhead .sp{flex:1}
+.entryhead input[type=date]{width:auto}
+.qitem{padding:10px 0;border-top:1px dashed var(--border)}
+.qitem:first-of-type{border-top:0}
+.scaleopts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scaleopts label{flex:1;min-width:86px;text-align:center;border:1px solid var(--border);border-radius:10px;padding:7px 4px;font-size:12.5px;cursor:pointer;line-height:1.35}
+.scaleopts input{position:absolute;opacity:0;pointer-events:none}
+.scaleopts label.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.total{font-size:17px;font-weight:700;margin-top:12px}
+.total span{color:var(--accent)}
+table.grid{width:100%;border-collapse:collapse;font-size:14.5px}
+table.grid th,table.grid td{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+table.grid th{background:var(--surface2);font-size:13.5px}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--border)}
+.checkline:first-of-type{border-top:0}
+.checkline span{padding-top:1px}
+.logrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--border)}
+.logrow .txt{flex:1;padding-top:1px}
+.logrow.done .txt{text-decoration:line-through;color:var(--muted)}
+.progressbar{height:10px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--accent)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.scard{border:1px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.scard:hover{border-color:var(--accent)}
+.scard .sn{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.scard .st{font-weight:600;font-size:15.5px;margin:3px 0}
+.scard .ss{font-size:13px;color:var(--muted);line-height:1.45}
+.module{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:14px 0}
+.module h3{margin-top:0}
+.module ul{margin:6px 0 6px 18px;padding:0}
+.module .res{font-style:italic}
+.savedot{font-size:12.5px;color:var(--muted);min-height:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:18px 22px;text-align:center;color:var(--muted);font-size:13.5px}
+#topBtn{position:fixed;right:16px;bottom:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--accent);display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:50;padding:0}
+#topBtn.show{display:inline-flex}
+.emrow{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.emrow input[type=text]{flex:1;min-width:130px}
+.emrow input[type=range]{flex:1;min-width:110px}
+.emrow .val{width:44px;text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}
+.starrow{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.starrow input[type=text]{flex:1;min-width:120px}
+.starrow input[type=range]{flex:1;min-width:100px}
+.starbtn{border:1px solid var(--border);background:var(--surface);border-radius:8px;width:34px;height:34px;font-size:16px;color:var(--muted);padding:0}
+.starbtn.on{color:#d9930d;border-color:#d9930d}
+.legend{font-size:13px;color:var(--muted)}
+.wordcount{font-size:12.5px;color:var(--muted);text-align:right}
+@media (max-width:820px){
+  .sidebar{width:62px}
+  .brand{padding:14px 6px 6px;text-align:center}
+  .brand .btag{display:none}
+  .brand .bname{font-size:12px;line-height:1.3}
+  .nav{padding:8px 6px}
+  .nav button{justify-content:center;padding:9px 4px}
+  .nav button .lbl,.nav .navh{display:none}
+  .nav button .dot{position:absolute;margin:0;transform:translate(14px,-12px)}
+  .nav button{position:relative}
+  .sidefoot{padding:8px 6px}
+  .sidefoot button{justify-content:center;padding:8px 4px}
+  .sidefoot button .lbl{display:none}
+  .main{margin-left:62px}
+  .content{padding:18px 14px 34px}
+  .topbar{padding:9px 12px}
+  h1{font-size:23px}
+}
+@media print{
+  .sidebar,.topbar,#topBtn,.no-print,footer .no-print{display:none !important}
+  .main{margin-left:0}
+  .content{max-width:none;padding:0}
+  body{background:#fff;color:#000}
+  .card,details.key{box-shadow:none;break-inside:avoid}
+  details.key{display:block}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main">
+  <div class="topbar" id="topbar"></div>
+  <div class="content" id="view"></div>
+  <footer id="foot"></footer>
+</div>
+<button id="topBtn" aria-label="top"></button>
+<input type="file" id="importFile" accept="application/json,.json" style="display:none">
+<script>
+"use strict";
+const DATA = {"cur": {"meta": {"title": "CPT Workbook", "brand": "CPT Workbook", "tag": "Your session-by-session companion for Cognitive Processing Therapy"}, "nav": {"home": "Home", "checkin": "Weekly Check-In", "log": "Stuck Point Log", "sessions": "Sessions", "data": "Your data", "export": "Export data", "import": "Import data", "print": "Print this page", "dark": "Dark mode", "top": "Back to top", "menu": "Menu"}, "home": {"h": "Welcome to your CPT workbook", "intro": "This workbook goes with your Cognitive Processing Therapy (CPT) sessions. Your therapist will point you to the worksheet for each session. Everything is organized session by session, in the same order you will work through it together.", "howTitle": "How it works", "how": ["Open the session you are on and fill in its worksheet. You can come back and edit any entry at any time.", "Everything you type is saved automatically on this device, in this browser. Nothing is uploaded or sent anywhere.", "Use Export to download a backup of your work, and Import to bring it back — for example on a new phone or computer.", "Many people like to show a worksheet to their therapist at the next session. The print button gives you a clean copy of the page you are on."], "privacy": "Your entries live only on your device. If you share this device with others, export your data and keep the file somewhere private.", "crisis": "If you are ever in crisis or thinking about harming yourself, call or text 988 (Suicide and Crisis Lifeline, US) or call 911.", "progress": "Your progress", "progressNote": "Sessions where you have started the worksheet or checked off the practice assignment.", "start": "Go to Session 1", "entries": "entries"}, "checkin": {"h": "Weekly check-in", "sub": "Your therapist will ask you to complete these short questionnaires before each session. The PTSD checklist covers the past week; the mood questionnaire covers the past two weeks.", "pclTitle": "PTSD Checklist (PCL-5) — past week", "phqTitle": "Mood Questionnaire (PHQ-9) — past two weeks", "addPcl": "New PCL-5", "addPhq": "New PHQ-9", "total": "Total score", "history": "Your scores over time", "empty": "No entries yet. Add your first one above.", "difficultyQ": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?", "difficultyOpts": ["Not difficult at all", "Somewhat difficult", "Very difficult", "Extremely difficult"]}, "pcl5": {"instr": "Below is a list of problems that people sometimes have in response to a very stressful experience. Read each problem carefully and choose the number that shows how much you have been bothered by that problem in the past week.", "scale": ["Not at all", "A little bit", "Moderately", "Quite a bit", "Extremely"], "items": ["Repeated, disturbing, and unwanted memories of the stressful experience?", "Repeated, disturbing dreams of the stressful experience?", "Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)?", "Feeling very upset when something reminded you of the stressful experience?", "Having strong physical reactions when something reminded you of the stressful experience (for example, heart pounding, trouble breathing, sweating)?", "Avoiding memories, thoughts, or feelings related to the stressful experience?", "Avoiding external reminders of the stressful experience (for example, people, places, conversations, activities, objects, or situations)?", "Trouble remembering important parts of the stressful experience?", "Having strong negative beliefs about yourself, other people, or the world (for example: I am bad, there is something seriously wrong with me, no one can be trusted, the world is completely dangerous)?", "Blaming yourself or someone else for the stressful experience or what happened after it?", "Having strong negative feelings such as fear, horror, anger, guilt, or shame?", "Loss of interest in activities that you used to enjoy?", "Feeling distant or cut off from other people?", "Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)?", "Irritable behavior, angry outbursts, or acting aggressively?", "Taking too many risks or doing things that could cause you harm?", "Being “superalert” or watchful or on guard?", "Feeling jumpy or easily startled?", "Having difficulty concentrating?", "Trouble falling or staying asleep?"]}, "phq9": {"instr": "Over the last 2 weeks, how often have you been bothered by any of the following problems?", "scale": ["Not at all", "Several days", "More than half the days", "Nearly every day"], "items": ["Little interest or pleasure in doing things", "Feeling down, depressed, or hopeless", "Trouble falling or staying asleep, or sleeping too much", "Feeling tired or having little energy", "Poor appetite or overeating", "Feeling bad about yourself — or that you are a failure or have let yourself or your family down", "Trouble concentrating on things, such as reading the newspaper or watching television", "Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual", "Thoughts that you would be better off dead or of hurting yourself in some way"]}, "log": {"h": "Stuck Point Log", "intro": "A stuck point is a strong belief that keeps you from recovering — a thought that conflicts with what actually happened, or that goes further than the facts support. You will keep adding to this log all through therapy. When a belief no longer feels true, mark it resolved — crossing one off is progress you can see.", "addPh": "Write a stuck point…", "add": "Add", "resolved": "Resolved", "empty": "Nothing here yet. Your first stuck points usually come from your Impact Statement in Session 2."}, "common": {"date": "Date", "addEntry": "Add a new entry", "delete": "Delete", "saved": "Saved", "saving": "Saving…", "belief": "How much do you believe this? (0–100%)", "emotions": "Emotions", "emotionName": "Emotion (e.g., guilt)", "emotionRate": "Strength (0–100%)", "addEmotion": "Add an emotion", "assignment": "Practice assignment for this week", "keysTitle": "Key ideas from this session", "worksheet": "Worksheet", "openLog": "Open the Stuck Point Log", "openCheckin": "Open the weekly check-in", "confirmDelete": "Delete this entry?", "importOk": "Your data was imported.", "importBad": "That file could not be read. Please choose a file exported from this workbook.", "importConfirm": "Importing will replace everything currently in this workbook on this device. Continue?", "exportNote": "Your data file downloads to this device. Keep it somewhere private."}, "emotionsList": ["Happy", "Sad", "Angry", "Afraid", "Ashamed", "Guilty", "Disgusted", "Proud", "Excited", "Calm", "Anxious", "Hurt", "Lonely", "Frustrated", "Jealous", "Confused", "Numb", "Loved", "Grateful", "Embarrassed", "Helpless", "Hopeful"], "forms": {"abc": {"title": "ABC Worksheet", "intro": "A = Activating event (“something happens”). B = Belief (“I tell myself something”). C = Consequence (“I feel something”). Noticing the B in the middle is the skill: it is usually the thought, not the event itself, that drives the feeling.", "a": "A — Activating event", "aPh": "What happened? Just the facts, like a camera would record them.", "b": "B — Belief / stuck point", "bPh": "What did you tell yourself about it?", "c": "C — Consequence", "cPh": "What did you feel, and what did you do?", "q1": "Are my thoughts in B realistic and/or helpful?", "q2": "What can I tell myself on such occasions in the future?"}, "eq": {"title": "Exploring Questions Worksheet", "intro": "Pick one stuck point and put it on trial. Not every question fits every belief — answer as many as you can, in your own words.", "sp": "Stuck point I am examining"}, "eqQ": ["What is the evidence against this stuck point?", "What information am I not including about my stuck point?", "Does my stuck point include all-or-none terms (such as “all,” “never”) or extreme words or phrases (such as “need,” “should,” “must,” “can’t,” and “every time”)?", "In what way is my stuck point overfocused on just one piece of the event?", "How is the source of information for this stuck point questionable?", "How is my stuck point confusing something that is possible with something that is definite?", "In what ways is my stuck point based on feelings, rather than facts?"], "tp": {"title": "Thinking Patterns Worksheet", "intro": "These five patterns are habits of thinking that keep stuck points alive. For each pattern, write one of your own stuck points or everyday thoughts that fits it, and how that pattern affects you.", "thought": "My thought / stuck point", "fit": "How it fits this pattern, and how it affects me", "patterns": [{"name": "Jumping to conclusions", "desc": "Predicting the future as if it were already decided."}, {"name": "Ignoring important parts of a situation", "desc": "Leaving out facts that would change the picture — for example, forgetting how much control you really had."}, {"name": "Oversimplifying as “good–bad” or “right–wrong”", "desc": "Or overreaching from a single incident and applying one experience too broadly."}, {"name": "Mind reading", "desc": "Assuming people are thinking negatively of you when there is no definite evidence of it."}, {"name": "Emotional reasoning", "desc": "Using your emotions as proof — “I feel fear, so I must be in danger.”"}]}, "atw": {"title": "Alternative Thoughts Worksheet", "intro": "This is the worksheet you will use most in the second half of therapy — one stuck point at a time, all the way from the event to a more balanced thought and a fresh rating of how you feel.", "a": "A — Describe the event, thought, or belief leading to the unpleasant emotion(s)", "b": "B — My thought / stuck point about the situation", "bRate": "How much I believe this thought (0–100%)", "c": "C — My emotion(s), and how strongly I feel each (0–100%)", "d": "D — Exploring questions: examine the thought in B. Is it balanced and factual, or extreme?", "e": "E — Thinking patterns: which of my typical patterns fit this stuck point?", "eWhy": "Which patterns fit, and why?", "f": "F — Alternative thought(s): what else can I say instead? How else can I interpret the event?", "fRate": "How much I believe the alternative thought (0–100%)", "g": "G — Re-rate the old thought: how much do I believe the thought in B now? (0–100%)", "h": "H — Emotions now: what do I feel, and how strongly? (0–100%)"}, "impact": {"title": "Impact Statement", "intro": "Write at least a full page about what it means to you that this event happened. This is not a description of the event itself — it is about the meaning you have made of it. There are no right answers, and no one will grade it. Write what is true for you.", "prompts": [{"h": "Why do I believe this happened?", "p": "What explanation have you given yourself for why this event happened to you?"}, {"h": "How has it changed what I believe about myself?", "p": "For example: Am I still a capable, worthy person? Can I trust my own judgment?"}, {"h": "How has it changed what I believe about other people?", "p": "For example: Can anyone be trusted? Are people basically safe or dangerous?"}, {"h": "How has it changed what I believe about the world?", "p": "For example: Is the world fair? Predictable? Safe anywhere?"}, {"h": "The five areas", "p": "Touch on each if you can: safety, trust, power and control, esteem (how you see yourself and others), and intimacy (closeness with others and with yourself)."}], "finalTitle": "Final Impact Statement", "finalIntro": "Now write the statement again, fresh — the same assignment as Session 1. Do not copy the old one. Write what the event means to you today, and notice what has shifted. Your original statement is shown below your new one so you can compare them in your final session.", "wordCount": "words", "original": "Your original Impact Statement (Session 1)"}, "trust": {"title": "Trust Star Worksheet", "intro": "Trust is not one thing — it comes in types: keeping secrets, being reliable, being loyal, being good at something, not using what you share against you. List the types of trust you can think of. Then pick one person, star the types that matter most for them, and rate how much you trust them in each type. If you have no information either way, rate it low and in the middle of your mind mark it “no information” — that is different from distrust. Ask yourself: does this person need to be trustworthy in every way? Or in the ways that matter most?", "person": "Person and my relationship with them", "personPh": "e.g., my sister; my coworker Dan; my mechanic", "typePh": "A type of trust (e.g., keeping secrets)", "addType": "Add a type of trust", "important": "Most important", "rating": "How much I trust them (0–10)"}, "tracking": {"title": "Tracking Sheet: Compliments & Doing Something Nice for Myself", "intro": "Each day this week: give one compliment, receive one compliment (let it land — just say thank you), and do one nice thing for yourself, not because you earned it. Note anything that brings up a stuck point.", "giving": "Gave a compliment", "receiving": "Received a compliment", "nice": "Did something nice for myself", "notes": "Notes / stuck points?", "who": "Who / what"}}, "sessions": [{"n": 1, "title": "Overview of PTSD and CPT", "sub": "Why trauma symptoms stick around — and how this therapy unsticks them", "intro": "In this first session your therapist explains what PTSD is, why some people recover naturally after trauma and others get stuck, and how CPT works. You will complete the two weekly questionnaires and get your first practice assignment: the Impact Statement.", "keys": [{"h": "Recovery vs. getting stuck", "p": "After a traumatic event, most people have intrusions, strong emotions, and a body on high alert. In natural recovery these fade and disconnect from each other over time. When recovery is blocked — usually by avoidance and by the conclusions we draw about the event — the symptoms stay wired together and keep firing as a package."}, {"h": "Thoughts and feelings work like a seesaw", "p": "What you tell yourself about an event shapes what you feel, and what you feel then seems to prove the thought. CPT works on the thought side of the seesaw: change the conclusions you drew, and the feelings change with them."}, {"h": "Natural vs. manufactured emotions", "p": "Natural emotions (fear during real danger, sadness at a loss) rise, peak, and come back down on their own — like a wave — if we let ourselves feel them. Manufactured emotions (guilt, shame, self-blame) are produced by our thoughts about the event, and they do not fade until the thoughts change. Avoidance is like slamming a lid on a pot that is about to boil over: it works for a moment, but the pressure keeps building underneath."}, {"h": "You become your own therapist", "p": "CPT is 12 sessions of learning one skill from different angles: spotting the thoughts that keep you stuck (your stuck points) and testing them against the facts. The between-session practice is where most of the change happens."}], "assign": ["Complete the PCL-5 and PHQ-9 before each session", "Write your Impact Statement (at least one full page)", "Bring it with you to Session 2"]}, {"n": 2, "title": "The Impact Statement and Stuck Points", "sub": "Naming the beliefs that keep you stuck", "intro": "You will read your Impact Statement together, and from it you and your therapist will pull out your first stuck points and start your Stuck Point Log. You will also learn the ABC model — event, belief, feeling — and start noticing it in daily life.", "keys": [{"h": "What a stuck point is", "p": "A stuck point is a belief that creates a conflict: either it clashes with what actually happened (you keep trying to change the past in your mind), or it has swung too far the other way (one terrible experience becomes a rule about everything). Both kinds keep recovery out of reach."}, {"h": "Assimilation: trying to change the past", "p": "Assimilation means bending what happened to fit the beliefs you had before — “It was my fault; if I had only…” It protects the old belief (“bad things have reasons,” “I can control outcomes”) at the price of blaming yourself for things you could not control."}, {"h": "Feelings follow thoughts", "p": "Two people can live through the same event and feel completely different things, because feelings come from what each person concludes about it. That is good news: conclusions can be examined, and when they change, feelings follow."}, {"h": "Naming emotions precisely", "p": "Many of us only learned a few feeling words. Learning to tell anger from guilt, or fear from shame, matters — each feeling points to a different thought underneath it, and you cannot examine a thought you have not found."}], "assign": ["Complete at least one ABC Worksheet each day", "Add new stuck points to your Stuck Point Log as you notice them"]}, {"n": 3, "title": "Reviewing ABC Worksheets", "sub": "Getting sharper at catching the thought in the middle", "intro": "This session is practice and fine-tuning: reviewing your ABC Worksheets together, separating facts from interpretations, and finding the trauma-related thoughts hiding inside everyday upsets.", "keys": [{"h": "A is facts only", "p": "The activating event is what a camera would record — no conclusions, no motives, no “he was trying to disrespect me.” The interpretation belongs in B. Keeping A clean is what lets you see how much of the feeling came from B."}, {"h": "Habit or fact?", "p": "Some beliefs feel true mainly because you have repeated them for years. Ask of any B: is this a fact I could prove, or a habit my mind runs on autopilot? A thought that shows up in situation after situation usually points to a bigger belief about yourself — exactly the kind you will work on next."}, {"h": "Feelings are clues, not verdicts", "p": "A strong feeling is a signal that a thought is running underneath — it is not proof the thought is true. In CPT you will learn to treat the feeling as the starting point of an investigation, not the conclusion."}], "assign": ["Keep completing one ABC Worksheet each day", "Do at least one ABC Worksheet on the traumatic event itself"]}, {"n": 4, "title": "Processing the Index Event", "sub": "Responsibility, intention, and what was actually in your control", "intro": "Now the work turns to the traumatic event itself — in CPT, the index event. Using the Exploring Questions, you will examine the stuck points that grew out of it, especially the ones about blame and responsibility.", "keys": [{"h": "Intention is not the same as outcome", "p": "A bad outcome does not prove a bad intention. Ask: what did I actually intend at the time? What did I know then — not what I know now? Judging a past decision with today's knowledge is called hindsight bias, and it is one of the most common engines of guilt."}, {"h": "The responsibility pie", "p": "Responsibility for an event is almost never 100% one person. Picture a pie and slice it among everything that contributed — other people, circumstances, timing, sheer chance, and yes, your own choices. Your slice is usually far smaller than the whole pie you have been carrying."}, {"h": "Some things were unforeseeable", "p": "No one can act on information they did not have. Part of this work is sorting an event into three honest piles: what I intended, what was genuinely my responsibility, and what no one could have foreseen or prevented."}, {"h": "Words matter: “killer” vs. “someone who has killed”", "p": "Labels smuggle in conclusions. Describing actions factually, instead of with loaded labels, is often the first crack in a stuck point."}], "assign": ["Complete one Exploring Questions Worksheet each day on a stuck point from the index event", "Keep adding new stuck points to your log"]}, {"n": 5, "title": "Exploring Questions", "sub": "Putting each stuck point on trial, one question at a time", "intro": "This session deepens the questioning skill and introduces the Thinking Patterns Worksheet — the five habits of thinking that keep stuck points in place.", "keys": [{"h": "Evidence has a standard", "p": "Opinions are not evidence — not yours and not anyone else's. When you ask “what is the evidence against this belief?”, hold the belief to the standard you would use for someone you love: would this hold up if a fair-minded person looked at all the facts, not just the painful ones?"}, {"h": "Feelings are not facts", "p": "“I feel it, so it must be true” is the single most common shortcut in trauma thinking. Fear can be a leftover alarm, not a report about the present. Guilt can be a habit, not a verdict."}, {"h": "Possible is not definite", "p": "Many stuck points quietly turn “it could happen” into “it will happen.” Noticing that one word change — possible vs. certain — can loosen a belief that has felt like a fact for years."}], "assign": ["Complete one Exploring Questions Worksheet each day", "Complete the Thinking Patterns Worksheet: find one of your thoughts for each pattern"]}, {"n": 6, "title": "Thinking Patterns", "sub": "The halfway check-in, and the full Alternative Thoughts Worksheet", "intro": "Halfway through. Your therapist will check your PCL-5 trend with you, review your Thinking Patterns Worksheets, and teach you the Alternative Thoughts Worksheet — the complete A-to-H tool you will use for the rest of therapy.", "keys": [{"h": "Patterns are habits, not character flaws", "p": "Jumping to conclusions, mind reading, emotional reasoning — everyone uses these shortcuts sometimes. After trauma they can become the mind's default setting. Naming the pattern in the moment is often enough to stop it from running the whole show."}, {"h": "Emotions are a compass", "p": "A sudden spike of feeling is useful information: it points like a compass needle to the part of the event, or the belief, where you are still stuck. Instead of pushing the feeling away, follow the needle."}, {"h": "One worksheet, one stuck point", "p": "The Alternative Thoughts Worksheet walks a single stuck point through the evidence (D), your thinking patterns (E), and a more balanced alternative (F) — then re-rates your belief and your feelings (G and H) so you can watch them move."}], "assign": ["Complete one Alternative Thoughts Worksheet each day", "Bring any stuck points that will not budge to the next session"]}, {"n": 7, "title": "Alternative Thoughts and the Five Themes", "sub": "Overaccommodation, and the five areas trauma can bend: safety, trust, power/control, esteem, intimacy", "intro": "You will review your Alternative Thoughts Worksheets, meet the idea of overaccommodation, get the map of the five themes the rest of therapy will visit one by one — and start with the first: safety.", "keys": [{"h": "Overaccommodation: swinging too far", "p": "If assimilation bends the event to fit old beliefs, overaccommodation throws the old beliefs out entirely and replaces them with extreme new ones: “No one can be trusted.” “The world is completely dangerous.” The work is finding the balanced belief in the middle — the one that fits all the facts, not just the worst day."}, {"h": "The five themes", "p": "Trauma tends to bend beliefs in five areas: safety, trust, power and control, esteem, and intimacy — each about yourself and about others. The rest of CPT visits them one at a time. Not everyone has stuck points in every area; you will work where yours actually are."}, {"h": "Balanced is not positive", "p": "The goal is never “think happy thoughts.” A balanced belief is simply one that accounts for all the evidence — the dangerous people and the safe ones, the day it happened and the thousands of days it did not."}], "assign": ["Read the Safety module below", "Complete one Alternative Thoughts Worksheet each day, including at least one on a safety stuck point"]}, {"n": 8, "title": "Safety", "sub": "How dangerous is the world, really — and how dangerous are you?", "intro": "This session works through your safety stuck points with the Alternative Thoughts Worksheet, then introduces the next theme: trust.", "keys": [{"h": "Probability is not possibility", "p": "Almost anything is possible; very little is probable. Safety stuck points survive by treating the two as the same. When you catch “it would happen again,” try “it could — and how likely is it, honestly, out of all the ordinary days?” Changing “would” to “could” is not word games; it is accuracy."}, {"h": "Feeling unsafe is not the same as being unsafe", "p": "Your alarm system was recalibrated by the trauma to go off early and often. An alarm ringing is information about the alarm, not proof of a fire. Part of recovery is checking the alarm against the actual evidence, situation by situation."}, {"h": "Attention changes the math", "p": "If you scan every room for exits and every stranger for threat, the world will keep ‘proving’ it is dangerous — you are only collecting one kind of evidence. Balanced beliefs come from counting the uneventful evidence too."}], "assign": ["Read the Trust module (Session 9 page)", "Complete one Alternative Thoughts Worksheet each day, including at least one on a safety stuck point"]}, {"n": 9, "title": "Trust", "sub": "Trust is a spectrum, not a switch", "intro": "You will review your safety worksheets, work on trust stuck points, complete a Trust Star Worksheet together, and preview the power and control theme.", "keys": [{"h": "Trust comes in types", "p": "Keeping secrets. Being reliable. Being loyal. Being skilled. Not using what you share against you. You can trust a person deeply in one type and not at all in another — like trusting a doctor or a pilot with your safety without telling them your secrets. Most trust problems come from treating trust as all-or-nothing."}, {"h": "“No information” is its own answer", "p": "With someone new, you often have no evidence either way. That is not distrust — it is an empty file. Letting the file fill in gradually, experience by experience, is what balanced trust looks like."}, {"h": "Trusting your own judgment", "p": "The hardest trust stuck point is often about yourself: “I can't trust my judgment.” But one misjudgment — even a costly one — is one data point in a lifetime of decisions, most of which were fine."}], "assign": ["Complete a Trust Star Worksheet for one more person", "Complete one Alternative Thoughts Worksheet each day, including at least one on a trust stuck point", "Read the Power/Control module below"]}, {"n": 10, "title": "Power and Control", "sub": "Helplessness, the need for total control — and the balanced ground between", "intro": "You will review power/control worksheets, meet the esteem theme, begin talking about the end of therapy, and start two daily practices: doing something nice for yourself, and giving and receiving compliments.", "keys": [{"h": "Control is also a spectrum", "p": "Trauma teaches one of two extremes: “I have no control over anything” or “I must control everything or something terrible will happen.” Both are exhausting, and neither is true. Balanced power sounds like: “I control some things, influence others, and can learn to tolerate the rest.”"}, {"h": "Letting others hold power is a skill", "p": "In balanced relationships, power moves back and forth — sometimes you decide, sometimes they do. Needing to win every exchange, or surrendering in all of them, are both signs the theme is still stuck."}, {"h": "Compliments are data", "p": "This week's practices are not just kindness exercises. A compliment received and actually taken in is evidence against esteem stuck points — which is exactly why it can feel so uncomfortable at first."}], "assign": ["Read the Esteem module (Session 11 page)", "Complete one Alternative Thoughts Worksheet each day, including at least one on a power/control stuck point", "Each day: do one nice thing for yourself (not earned), give one compliment, receive one compliment — and track them"]}, {"n": 11, "title": "Esteem", "sub": "A mistake is an event — it is not a verdict on you as a person", "intro": "You will review your esteem worksheets and your compliment tracking, talk more about ending therapy, and meet the final theme: intimacy.", "keys": [{"h": "Behavior is not identity", "p": "“I made a mistake” is a fact about a moment. “I am a failure” is a verdict about a person. Esteem stuck points live in the gap between those two sentences — this week's work is learning to keep them separate, for yourself and for others."}, {"h": "Count the whole day", "p": "When a stuck point says “I can't do anything right,” test it the way the worksheet does: list the day's decisions and actions, and rate honestly how many were fine. The percentage is almost never zero — the belief survives by only counting the misses."}, {"h": "Worth is not earned daily", "p": "Doing something nice for yourself ‘for no reason’ is practice in a new belief: that your worth is not a wage you earn by performing. Notice what your mind says when you try — that objection is the stuck point, and it goes on a worksheet."}], "assign": ["Read the Intimacy module below", "Complete one Alternative Thoughts Worksheet each day, including at least one on an esteem stuck point", "Keep up the daily compliments and one nice thing for yourself"]}, {"n": 12, "title": "Intimacy and Facing the Future", "sub": "Closeness — with others, and with yourself — and where you go from here", "intro": "The final session. You will review your intimacy worksheets, read your original and new Impact Statements side by side, look at how far your scores have come, and set goals for what comes next.", "keys": [{"h": "Intimacy is more than romance", "p": "Intimacy means closeness: with a partner, with friends and family, and with yourself — your own feelings and needs. Trauma can make closeness itself feel dangerous, so the mind chooses distance and calls it safety. The cost is loneliness, which is its own kind of pain."}, {"h": "Being your own therapist now", "p": "You have the whole method: notice the feeling, find the thought, examine it, write the balanced version. Recovery after therapy means running that loop on your own when life hands you a new stuck point — and it will. A new stuck point is not a relapse; it is just the next worksheet."}, {"h": "‘Retiring’ from PTSD", "p": "Many people describe the end of CPT as a change of identity: from ‘a person defined by what happened’ to ‘a person it happened to, among many other things.’ Your final Impact Statement is where you get to say, in your own words, what the event means now."}], "assign": ["Write your Final Impact Statement before this session", "Keep your workbook — and keep using the worksheets whenever a stuck point shows up"]}], "modules": {"safety": {"name": "Safety", "intro": "Safety beliefs are about danger: whether you can protect yourself, and whether the world and other people are safe.", "selfH": "Beliefs about yourself", "othH": "Beliefs about others and the world", "selfSP": ["I can't protect myself from danger.", "If I go out, I will be hurt.", "When I feel fear, that means I am in danger."], "othSP": ["The world is dangerous everywhere.", "People will always try to harm me.", "There is nowhere safe to be."], "resH": "What balance can sound like", "res": ["“It is unlikely to happen again, but the possibility exists. Even if it does, I have more skills now to manage my reactions.”", "“There are some people who are dangerous, but not everyone is out to harm me.”"]}, "trust": {"name": "Trust", "intro": "Trust beliefs are about judgment and reliance: whether you can trust your own decisions, and whether others can be counted on.", "selfH": "Beliefs about yourself", "othH": "Beliefs about others", "selfSP": ["I can't trust my own judgment.", "Because I made bad decisions in the past, I will always make bad decisions."], "othSP": ["No one can be trusted.", "People in authority will always take advantage of you."], "resH": "What balance can sound like", "res": ["“I can still trust my judgment even though it is not perfect. Even if I misjudged this person or situation, it does not mean I cannot trust my judgment in the future.”", "“Some people are untrustworthy in some ways, but I cannot assume everyone is.”"]}, "power": {"name": "Power and Control", "intro": "Power/control beliefs are about whether you can solve problems and meet challenges — and whether you can let others have power without something going wrong.", "selfH": "Beliefs about yourself", "othH": "Beliefs about others", "selfSP": ["I cannot control my emotions.", "The trauma is all my fault.", "I need to be in control or bad things will happen.", "If I lose control over my emotions, something bad will happen."], "othSP": ["If I let someone else decide, it will go wrong.", "People will use any power they have over me."], "resH": "What balance can sound like", "res": ["“I control some things, I can influence others, and some things are outside anyone's control — and I can cope with that.”", "“Letting someone else take the lead sometimes is not weakness; balanced relationships share power.”"]}, "esteem": {"name": "Esteem", "intro": "Esteem beliefs are about worth: whether you are a capable, worthwhile person — and whether other people have worth too.", "selfH": "Beliefs about yourself", "othH": "Beliefs about others", "selfSP": ["I am bad, damaged, or evil.", "I am responsible for bad or evil events.", "I am permanently damaged or flawed."], "othSP": ["People are basically out for themselves.", "All people are bad.", "People will hurt you if it allows them to get ahead."], "resH": "What balance can sound like", "res": ["“Even if I have made mistakes in the past, that does not make me a bad person deserving of unhappiness or suffering.”", "“While some people will hurt me, other people do have my best interests at heart.”"]}, "intimacy": {"name": "Intimacy", "intro": "Intimacy beliefs are about closeness: whether you can be close to others, and whether you can be alone with yourself without falling apart.", "selfH": "Beliefs about yourself", "othH": "Beliefs about others and relationships", "selfSP": ["If I feel my emotions, I will be out of control.", "I can't tolerate being alone.", "I can't handle my trauma symptoms by myself."], "othSP": ["If I get close to someone, I will get hurt.", "All anyone ever wants is sex.", "Only bad things will come from being in a relationship."], "resH": "What balance can sound like", "res": ["“Feelings rise and fall; feeling them fully is not the same as losing control.”", "“Some closeness has hurt me, and some has been the best part of my life. I can choose gradually, person by person.”"]}}, "s12": {"goalsTitle": "My goals for the future", "goals": [{"label": "In my daily life", "ph": "What do you want more (or less) of, day to day?"}, {"label": "In my relationships", "ph": "What do you want closeness to look like?"}, {"label": "For my health and recovery", "ph": "How will you keep the skills sharp?"}, {"label": "If symptoms flare up, my plan is", "ph": "Which worksheet will you reach for first? Who can you tell?"}], "reviewTitle": "Look how far you have come", "reviewP": "Your PCL-5 scores across therapy. A falling line is the shape of recovery — and the wiggles are normal."}, "foot": {"dev": "Developed by", "name": "Mind X Associates", "url": "https://mindx.us/"}}};
+const ZHPAGE = false;
+let variant = localStorage.getItem("cptwb-variant") || "hans";
+let T = ZHPAGE ? (DATA[variant] || DATA.hans) : DATA.cur;
+const LSKEY = "cptwb-data-v1";
+let state = loadState();
+let view = {name: "home", n: 0};
+let saveTimer = null;
+
+function blankState(){ return {v:1, entries:{pcl5:[],phq9:[],impact:[],impactFinal:[],abc:[],eq:[],tp:[],atw:[],trust:[],tracking:[]}, log:[], checks:{}, goals:["","","",""]}; }
+function loadState(){ try{ const s = JSON.parse(localStorage.getItem(LSKEY)); if(s && s.entries) { const b = blankState(); for(const k of Object.keys(b.entries)) if(!Array.isArray(s.entries[k])) s.entries[k]=[]; if(!Array.isArray(s.log)) s.log=[]; if(!s.checks) s.checks={}; if(!Array.isArray(s.goals)) s.goals=["","","",""]; return s; } }catch(e){} return blankState(); }
+function save(){ const el = document.getElementById("savedot"); if(el) el.textContent = T.common.saving; clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ localStorage.setItem(LSKEY, JSON.stringify(state)); if(el) el.textContent = T.common.saved; }, 250); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function $(sel, root){ return (root||document).querySelector(sel); }
+function $all(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
+
+const ICONS = {
+ home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+ chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+ log:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg>',
+ book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13"/></svg>',
+ down:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg>',
+ up:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 19h16"/></svg>',
+ print:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8"/><path d="M6 14h12v7H6z"/></svg>',
+ moon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13A8 8 0 1111 4a6.5 6.5 0 009 9z"/></svg>',
+ sun:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>',
+ top:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>'
+};
+const PLAN = {1:["impact"],2:["abc"],3:["abc"],4:["eq"],5:["eq","tp"],6:["atw"],7:["module:safety","atw"],8:["module:trust","atw"],9:["trust","module:power","atw"],10:["module:esteem","tracking","atw"],11:["module:intimacy","tracking","atw"],12:["impactFinal","review","goals"]};
+const MAIN_TYPE = {1:"impact",2:"abc",3:"abc",4:"eq",5:"tp",6:"atw",7:"atw",8:"atw",9:"trust",10:"tracking",11:"atw",12:"impactFinal"};
+
+function sessionStarted(n){
+  const mt = MAIN_TYPE[n];
+  if(mt && state.entries[mt] && state.entries[mt].length) return true;
+  const ch = state.checks[n] || [];
+  return ch.some(Boolean);
+}
+function renderSidebar(){
+  const sb = document.getElementById("sidebar");
+  let h = '<div class="brand"><div class="bname">'+esc(T.meta.brand)+'</div><div class="btag">'+esc(T.meta.tag)+'</div></div><nav class="nav">';
+  h += navBtn("home", ICONS.home, T.nav.home);
+  h += navBtn("checkin", ICONS.chart, T.nav.checkin);
+  h += navBtn("log", ICONS.log, T.nav.log);
+  h += '<div class="navh">'+esc(T.nav.sessions)+'</div>';
+  for(const s of T.sessions){ h += navBtn("session", ICONS.book, s.n + ". " + s.title, s.n); }
+  h += '</nav><div class="sidefoot">';
+  h += '<button id="expBtn">'+ICONS.down+'<span class="lbl">'+esc(T.nav.export)+'</span></button>';
+  h += '<button id="impBtn">'+ICONS.up+'<span class="lbl">'+esc(T.nav.import)+'</span></button>';
+  h += '<button id="prtBtn">'+ICONS.print+'<span class="lbl">'+esc(T.nav.print)+'</span></button>';
+  h += '</div>';
+  sb.innerHTML = h;
+  $("#expBtn").onclick = doExport;
+  $("#impBtn").onclick = ()=> $("#importFile").click();
+  $("#prtBtn").onclick = ()=> window.print();
+  $all(".nav button", sb).forEach(b=>{ b.onclick = ()=>{ view = {name: b.dataset.v, n: parseInt(b.dataset.n||"0")}; render(); window.scrollTo(0,0); }; });
+}
+function navBtn(v, ic, label, n){
+  const active = (view.name===v && (v!=="session" || view.n===n)) ? " active" : "";
+  const started = (v==="session" && sessionStarted(n)) ? " started" : "";
+  return '<button class="'+active.trim()+started+'" data-v="'+v+'" data-n="'+(n||0)+'"><span class="ic">'+ic+'</span><span class="lbl">'+esc(label)+'</span>'+(v==="session"?'<span class="dot"></span>':'')+'</button>';
+}
+function renderTopbar(){
+  const tb = document.getElementById("topbar");
+  let title = T.nav.home;
+  if(view.name==="checkin") title = T.nav.checkin;
+  if(view.name==="log") title = T.nav.log;
+  if(view.name==="session"){ const s = T.sessions[view.n-1]; title = s.n + ". " + s.title; }
+  let h = '<div class="vt">'+esc(title)+'</div><span class="savedot" id="savedot"></span>';
+  if(ZHPAGE){ h += '<button class="tbtn" id="varBtn">'+(variant==="hans"?"\u7e41\u9ad4":"\u7b80\u4f53")+'</button>'; }
+  h += '<button class="tbtn icon" id="darkBtn" title="'+esc(T.nav.dark)+'">'+(document.documentElement.dataset.theme==="dark"?ICONS.sun:ICONS.moon)+'</button>';
+  h += '<button class="tbtn icon no-print" id="prtBtn2" title="'+esc(T.nav.print)+'">'+ICONS.print+'</button>';
+  tb.innerHTML = h;
+  if(ZHPAGE){ $("#varBtn").onclick = ()=>{ variant = (variant==="hans")?"hant":"hans"; localStorage.setItem("cptwb-variant", variant); T = DATA[variant]; render(); }; }
+  $("#darkBtn").onclick = toggleDark;
+  $("#prtBtn2").onclick = ()=> window.print();
+}
+function toggleDark(){
+  const el = document.documentElement;
+  el.dataset.theme = (el.dataset.theme==="dark") ? "light" : "dark";
+  localStorage.setItem("cptwb-theme", el.dataset.theme);
+  renderTopbar();
+}
+function renderFoot(){
+  const f = document.getElementById("foot");
+  const link = '<a href="'+esc(T.foot.url)+'" target="_blank" rel="noopener">'+esc(T.foot.name)+'</a>';
+  f.innerHTML = ZHPAGE ? ('\u7531 ' + link + ' \u5f00\u53d1') : (esc(T.foot.dev) + ' ' + link);
+}
+function render(){
+  renderSidebar(); renderTopbar(); renderFoot();
+  const v = document.getElementById("view");
+  if(view.name==="home") v.innerHTML = viewHome();
+  else if(view.name==="checkin") v.innerHTML = viewCheckin();
+  else if(view.name==="log") v.innerHTML = viewLog();
+  else v.innerHTML = viewSession(view.n);
+}
+
+/* ---------- shared bits ---------- */
+function dateInput(type, e){
+  return '<input type="date" data-t="'+type+'" data-id="'+e.id+'" data-f="date" value="'+esc(e.date||"")+'">';
+}
+function delBtn(type, e){
+  return '<button class="btn danger small no-print" data-act="del-entry" data-t="'+type+'" data-id="'+e.id+'">'+esc(T.common.delete)+'</button>';
+}
+function entryHead(type, e){
+  return '<div class="entryhead"><label class="hint">'+esc(T.common.date)+'</label>'+dateInput(type,e)+'<span class="sp"></span>'+delBtn(type,e)+'</div>';
+}
+function addEntryBtn(type){
+  return '<button class="btn no-print" data-act="add-entry" data-t="'+type+'">'+esc(T.common.addEntry)+'</button>';
+}
+function findEntry(type, id){ return state.entries[type].find(e=>e.id===id); }
+function slider(type, e, field, val, idx, key){
+  let attrs = 'data-t="'+type+'" data-id="'+e.id+'" data-f="'+field+'"';
+  if(idx!==undefined && idx!==null) attrs += ' data-i="'+idx+'"';
+  if(key) attrs += ' data-k="'+key+'"';
+  return '<input type="range" min="0" max="100" step="1" value="'+(val==null?0:val)+'" '+attrs+'><span class="val">'+(val==null?0:val)+'%</span>';
+}
+function emotionRows(type, e, field){
+  const rows = e[field] || [];
+  let h = "";
+  rows.forEach((em, i)=>{
+    h += '<div class="emrow"><input type="text" list="emotions" placeholder="'+esc(T.common.emotionName)+'" value="'+esc(em.name||"")+'" data-t="'+type+'" data-id="'+e.id+'" data-f="'+field+'" data-i="'+i+'" data-k="name">'
+       + '<input type="range" min="0" max="100" step="1" value="'+(em.rate==null?0:em.rate)+'" data-t="'+type+'" data-id="'+e.id+'" data-f="'+field+'" data-i="'+i+'" data-k="rate"><span class="val">'+(em.rate==null?0:em.rate)+'%</span>'
+       + '<button class="btn ghost small no-print" data-act="del-emotion" data-t="'+type+'" data-id="'+e.id+'" data-f="'+field+'" data-i="'+i+'">\u00d7</button></div>';
+  });
+  h += '<button class="btn ghost small no-print" data-act="add-emotion" data-t="'+type+'" data-id="'+e.id+'" data-f="'+field+'">'+esc(T.common.addEmotion)+'</button>';
+  return h;
+}
+function newEntry(type){
+  const base = {id: uid(), date: today()};
+  if(type==="pcl5") base.answers = Array(20).fill(null);
+  if(type==="phq9"){ base.answers = Array(9).fill(null); base.difficulty = null; }
+  if(type==="impact"||type==="impactFinal") base.answers = ["","","","",""];
+  if(type==="abc") Object.assign(base,{a:"",b:"",c:"",q1:"",q2:""});
+  if(type==="eq"){ base.sp=""; base.answers = Array(7).fill(""); }
+  if(type==="tp") base.patterns = T.forms.tp.patterns.map(()=>({thought:"",fit:""}));
+  if(type==="atw") Object.assign(base,{a:"",b:"",bRate:0,emotionsC:[],d:Array(7).fill(""),patternsE:[false,false,false,false,false],eWhy:"",f:"",fRate:0,g:0,emotionsH:[]});
+  if(type==="trust") base.types = [{name:"",important:false,rating:5},{name:"",important:false,rating:5},{name:"",important:false,rating:5}];
+  if(type==="tracking") Object.assign(base,{giving:false,givingWho:"",receiving:false,receivingWho:"",nice:false,niceWhat:"",notes:""});
+  return base;
+}
+
+/* ---------- home ---------- */
+function viewHome(){
+  const H = T.home;
+  const started = T.sessions.filter(s=>sessionStarted(s.n)).length;
+  const pct = Math.round(started/12*100);
+  let h = '<h1>'+esc(H.h)+'</h1><p class="sub">'+esc(H.intro)+'</p>';
+  h += '<div class="card"><h3>'+esc(H.howTitle)+'</h3><ul style="margin:6px 0 6px 18px;padding:0">';
+  for(const li of H.how) h += '<li style="margin:5px 0">'+esc(li)+'</li>';
+  h += '</ul><p class="hint">'+esc(H.privacy)+'</p><p class="hint">'+esc(H.crisis)+'</p>';
+  h += '<p><button class="btn" data-act="goto" data-v="session" data-n="1">'+esc(H.start)+'</button></p></div>';
+  h += '<h2>'+esc(H.progress)+'</h2><div class="progressbar"><i style="width:'+pct+'%"></i></div><p class="hint">'+started+' / 12 \u00b7 '+esc(H.progressNote)+'</p>';
+  h += '<div class="sgrid">';
+  for(const s of T.sessions){
+    const cnt = state.entries[MAIN_TYPE[s.n]].length;
+    h += '<button class="scard" data-act="goto" data-v="session" data-n="'+s.n+'"><div class="sn">'+esc(T.nav.sessions)+' '+s.n+'</div><div class="st">'+esc(s.title)+'</div><div class="ss">'+esc(s.sub)+'</div>'+(cnt?'<div class="ss" style="margin-top:6px;color:var(--good)">'+cnt+' '+esc(H.entries)+'</div>':'')+'</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- check-in / measures ---------- */
+function measureTotal(e){ return (e.answers||[]).reduce((a,b)=>a+(b==null?0:b),0); }
+function chartSVG(){
+  const es = state.entries.pcl5.filter(e=>e.answers && e.answers.some(a=>a!=null));
+  if(!es.length) return "";
+  const W=640,Hh=190,pad=34;
+  const pts = es.map((e,i)=>{ const x = es.length===1 ? W/2 : pad + i*(W-2*pad)/(es.length-1); const y = Hh-pad - (measureTotal(e)/80)*(Hh-2*pad); return [x,y,e]; });
+  let h = '<svg viewBox="0 0 '+W+' '+Hh+'" style="width:100%;height:auto" role="img">';
+  h += '<line x1="'+pad+'" y1="'+(Hh-pad)+'" x2="'+(W-pad)+'" y2="'+(Hh-pad)+'" stroke="var(--border)"/>';
+  h += '<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(Hh-pad)+'" stroke="var(--border)"/>';
+  if(pts.length>1) h += '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="'+pts.map(p=>p[0]+","+p[1]).join(" ")+'"/>';
+  for(const p of pts){ h += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="var(--accent)"/><text x="'+p[0]+'" y="'+(p[1]-10)+'" text-anchor="middle" font-size="13" fill="var(--ink)">'+measureTotal(p[2])+'</text><text x="'+p[0]+'" y="'+(Hh-10)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+esc((p[2].date||"").slice(5))+'</text>'; }
+  h += '</svg>';
+  return h;
+}
+function measureCard(kind, e){
+  const M = kind==="pcl5" ? T.pcl5 : T.phq9;
+  let h = '<div class="card">'+entryHead(kind, e);
+  h += '<p class="hint">'+esc(M.instr)+'</p>';
+  M.items.forEach((item, i)=>{
+    h += '<div class="qitem"><div>'+(i+1)+'. '+esc(item)+'</div><div class="scaleopts" data-t="'+kind+'" data-id="'+e.id+'" data-i="'+i+'">';
+    M.scale.forEach((lab, v)=>{ h += '<label class="'+(e.answers[i]===v?"sel":"")+'"><input type="radio" name="'+kind+'-'+e.id+'-'+i+'" value="'+v+'"'+(e.answers[i]===v?" checked":"")+'>'+esc(lab)+'</label>'; });
+    h += '</div></div>';
+  });
+  if(kind==="phq9"){
+    h += '<div class="qitem"><div>'+esc(T.checkin.difficultyQ)+'</div><div class="scaleopts" data-t="phq9" data-id="'+e.id+'" data-i="difficulty">';
+    T.checkin.difficultyOpts.forEach((lab, v)=>{ h += '<label class="'+(e.difficulty===v?"sel":"")+'"><input type="radio" name="phq9-'+e.id+'-difficulty" value="'+v+'"'+(e.difficulty===v?" checked":"")+'>'+esc(lab)+'</label>'; });
+    h += '</div></div>';
+  }
+  h += '<div class="total">'+esc(T.checkin.total)+': <span data-total="'+e.id+'">'+measureTotal(e)+'</span></div></div>';
+  return h;
+}
+function viewCheckin(){
+  const C = T.checkin;
+  let h = '<h1>'+esc(C.h)+'</h1><p class="sub">'+esc(C.sub)+'</p>';
+  const chart = chartSVG();
+  if(chart) h += '<div class="card"><h3>'+esc(C.history)+' \u00b7 PCL-5</h3>'+chart+'</div>';
+  h += '<h2>'+esc(C.pclTitle)+'</h2>';
+  if(!state.entries.pcl5.length) h += '<p class="hint">'+esc(C.empty)+'</p>';
+  for(const e of state.entries.pcl5) h += measureCard("pcl5", e);
+  h += '<p>'+addEntryBtn("pcl5")+'</p>';
+  h += '<h2>'+esc(C.phqTitle)+'</h2>';
+  if(!state.entries.phq9.length) h += '<p class="hint">'+esc(C.empty)+'</p>';
+  for(const e of state.entries.phq9) h += measureCard("phq9", e);
+  h += '<p>'+addEntryBtn("phq9")+'</p>';
+  return h;
+}
+
+/* ---------- stuck point log ---------- */
+function viewLog(){
+  const L = T.log;
+  let h = '<h1>'+esc(L.h)+'</h1><p class="sub">'+esc(L.intro)+'</p><div class="card">';
+  h += '<div class="rowflex"><input type="text" id="logNew" placeholder="'+esc(L.addPh)+'" style="flex:1;min-width:200px"><button class="btn no-print" data-act="log-add">'+esc(L.add)+'</button></div>';
+  if(!state.log.length) h += '<p class="hint">'+esc(L.empty)+'</p>';
+  for(const r of state.log){
+    h += '<div class="logrow'+(r.done?" done":"")+'"><input type="checkbox" data-act="log-toggle" data-id="'+r.id+'"'+(r.done?" checked":"")+'><span class="txt">'+esc(r.text)+'</span>'+(r.done?'<span class="hint">'+esc(L.resolved)+'</span>':'')+'<button class="btn ghost small no-print" data-act="log-del" data-id="'+r.id+'">\u00d7</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- worksheet components ---------- */
+function compImpact(type){
+  const F = T.forms.impact;
+  const title = type==="impactFinal" ? F.finalTitle : F.title;
+  const intro = type==="impactFinal" ? F.finalIntro : F.intro;
+  let h = '<h2>'+esc(title)+'</h2><p class="sub">'+esc(intro)+'</p>';
+  for(const e of state.entries[type]){
+    h += '<div class="card">'+entryHead(type, e);
+    F.prompts.forEach((p, i)=>{
+      h += '<label class="fl">'+esc(p.h)+'</label><p class="hint" style="margin:0">'+esc(p.p)+'</p><textarea data-t="'+type+'" data-id="'+e.id+'" data-f="answers" data-i="'+i+'">'+esc(e.answers[i]||"")+'</textarea>';
+    });
+    const wc = (e.answers.join(" ").trim().match(/\S+/g)||[]).filter(Boolean).length;
+    h += '<div class="wordcount"><span data-wc="'+e.id+'">'+wc+'</span> '+esc(F.wordCount)+'</div></div>';
+  }
+  h += '<p>'+addEntryBtn(type)+'</p>';
+  if(type==="impactFinal" && state.entries.impact.length){
+    const o = state.entries.impact[state.entries.impact.length-1];
+    h += '<h3>'+esc(F.original)+'</h3><div class="card">';
+    F.prompts.forEach((p, i)=>{ if(o.answers[i]) h += '<label class="fl">'+esc(p.h)+'</label><p>'+esc(o.answers[i])+'</p>'; });
+    h += '</div>';
+  }
+  return h;
+}
+function compABC(){
+  const F = T.forms.abc;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.abc){
+    h += '<div class="card">'+entryHead("abc", e);
+    h += '<label class="fl">'+esc(F.a)+'</label><p class="hint" style="margin:0">'+esc(F.aPh)+'</p><textarea data-t="abc" data-id="'+e.id+'" data-f="a">'+esc(e.a)+'</textarea>';
+    h += '<label class="fl">'+esc(F.b)+'</label><p class="hint" style="margin:0">'+esc(F.bPh)+'</p><textarea data-t="abc" data-id="'+e.id+'" data-f="b">'+esc(e.b)+'</textarea>';
+    h += '<label class="fl">'+esc(F.c)+'</label><p class="hint" style="margin:0">'+esc(F.cPh)+'</p><textarea data-t="abc" data-id="'+e.id+'" data-f="c">'+esc(e.c)+'</textarea>';
+    h += '<label class="fl">'+esc(F.q1)+'</label><textarea data-t="abc" data-id="'+e.id+'" data-f="q1">'+esc(e.q1)+'</textarea>';
+    h += '<label class="fl">'+esc(F.q2)+'</label><textarea data-t="abc" data-id="'+e.id+'" data-f="q2">'+esc(e.q2)+'</textarea>';
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("abc")+'</p>';
+  return h;
+}
+function compEQ(){
+  const F = T.forms.eq;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.eq){
+    h += '<div class="card">'+entryHead("eq", e);
+    h += '<label class="fl">'+esc(F.sp)+'</label><input type="text" data-t="eq" data-id="'+e.id+'" data-f="sp" value="'+esc(e.sp)+'">';
+    T.forms.eqQ.forEach((q, i)=>{
+      h += '<label class="fl">'+(i+1)+'. '+esc(q)+'</label><textarea data-t="eq" data-id="'+e.id+'" data-f="answers" data-i="'+i+'">'+esc(e.answers[i]||"")+'</textarea>';
+    });
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("eq")+'</p>';
+  return h;
+}
+function compTP(){
+  const F = T.forms.tp;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.tp){
+    h += '<div class="card">'+entryHead("tp", e);
+    F.patterns.forEach((p, i)=>{
+      h += '<h3>'+(i+1)+'. '+esc(p.name)+'</h3><p class="hint" style="margin:0">'+esc(p.desc)+'</p>';
+      h += '<label class="fl">'+esc(F.thought)+'</label><textarea data-t="tp" data-id="'+e.id+'" data-f="patterns" data-i="'+i+'" data-k="thought">'+esc(e.patterns[i].thought||"")+'</textarea>';
+      h += '<label class="fl">'+esc(F.fit)+'</label><textarea data-t="tp" data-id="'+e.id+'" data-f="patterns" data-i="'+i+'" data-k="fit">'+esc(e.patterns[i].fit||"")+'</textarea>';
+    });
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("tp")+'</p>';
+  return h;
+}
+function compATW(){
+  const F = T.forms.atw;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.atw){
+    h += '<div class="card">'+entryHead("atw", e);
+    h += '<label class="fl">'+esc(F.a)+'</label><textarea data-t="atw" data-id="'+e.id+'" data-f="a">'+esc(e.a)+'</textarea>';
+    h += '<label class="fl">'+esc(F.b)+'</label><textarea data-t="atw" data-id="'+e.id+'" data-f="b">'+esc(e.b)+'</textarea>';
+    h += '<label class="fl">'+esc(F.bRate)+'</label><div class="emrow">'+slider("atw", e, "bRate", e.bRate)+'</div>';
+    h += '<label class="fl">'+esc(F.c)+'</label>'+emotionRows("atw", e, "emotionsC");
+    h += '<label class="fl">'+esc(F.d)+'</label>';
+    T.forms.eqQ.forEach((q, i)=>{ h += '<label class="fl" style="font-weight:500">'+(i+1)+'. '+esc(q)+'</label><textarea data-t="atw" data-id="'+e.id+'" data-f="d" data-i="'+i+'">'+esc(e.d[i]||"")+'</textarea>'; });
+    h += '<label class="fl">'+esc(F.e)+'</label>';
+    T.forms.tp.patterns.forEach((p, i)=>{ h += '<div class="checkline"><input type="checkbox" data-t="atw" data-id="'+e.id+'" data-f="patternsE" data-i="'+i+'"'+(e.patternsE[i]?" checked":"")+'><span>'+esc(p.name)+'</span></div>'; });
+    h += '<label class="fl">'+esc(F.eWhy)+'</label><textarea data-t="atw" data-id="'+e.id+'" data-f="eWhy">'+esc(e.eWhy)+'</textarea>';
+    h += '<label class="fl">'+esc(F.f)+'</label><textarea data-t="atw" data-id="'+e.id+'" data-f="f">'+esc(e.f)+'</textarea>';
+    h += '<label class="fl">'+esc(F.fRate)+'</label><div class="emrow">'+slider("atw", e, "fRate", e.fRate)+'</div>';
+    h += '<label class="fl">'+esc(F.g)+'</label><div class="emrow">'+slider("atw", e, "g", e.g)+'</div>';
+    h += '<label class="fl">'+esc(F.h)+'</label>'+emotionRows("atw", e, "emotionsH");
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("atw")+'</p>';
+  return h;
+}
+function trustChart(e){
+  const types = (e.types||[]).filter(t=>(t.name||"").trim());
+  if(types.length < 3) return "";
+  const cx=130, cy=110, R=82;
+  const pt = (i, frac)=>{ const ang = -Math.PI/2 + i*2*Math.PI/types.length; return [cx + R*frac*Math.cos(ang), cy + R*frac*Math.sin(ang)]; };
+  let h = '<svg viewBox="0 0 260 220" style="width:100%;max-width:340px;display:block;margin:6px auto;overflow:visible" role="img">';
+  for(const ring of [0.5, 1]){ h += '<polygon fill="none" stroke="var(--border)" points="'+types.map((_,i)=>pt(i,ring).join(",")).join(" ")+'"/>'; }
+  types.forEach((t, i)=>{ const p = pt(i, 1); h += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--border)"/>'; });
+  h += '<polygon fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)" stroke-width="2" points="'+types.map((t,i)=>pt(i,(t.rating||0)/10).join(",")).join(" ")+'"/>';
+  types.forEach((t, i)=>{ const p = pt(i, 1.18); h += '<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="10.5" fill="var(--ink)">'+esc(t.name.slice(0,14))+'</text>'; });
+  h += '</svg>';
+  return h;
+}
+function compTrust(){
+  const F = T.forms.trust;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.trust){
+    h += '<div class="card">'+entryHead("trust", e);
+    h += '<label class="fl">'+esc(F.person)+'</label><input type="text" placeholder="'+esc(F.personPh)+'" data-t="trust" data-id="'+e.id+'" data-f="person" value="'+esc(e.person||"")+'">';
+    h += '<span data-chart="'+e.id+'">'+trustChart(e)+'</span>';
+    (e.types||[]).forEach((t, i)=>{
+      h += '<div class="starrow"><button class="starbtn no-print'+(t.important?" on":"")+'" data-act="star" data-id="'+e.id+'" data-i="'+i+'" title="'+esc(F.important)+'">\u2605</button>'
+        + '<input type="text" placeholder="'+esc(F.typePh)+'" value="'+esc(t.name||"")+'" data-t="trust" data-id="'+e.id+'" data-f="types" data-i="'+i+'" data-k="name">'
+        + '<input type="range" min="0" max="10" step="1" value="'+(t.rating==null?5:t.rating)+'" data-t="trust" data-id="'+e.id+'" data-f="types" data-i="'+i+'" data-k="rating"><span class="val">'+(t.rating==null?5:t.rating)+'</span>'
+        + '<button class="btn ghost small no-print" data-act="del-type" data-id="'+e.id+'" data-i="'+i+'">\u00d7</button></div>';
+    });
+    h += '<p class="legend">'+esc(F.rating)+' \u00b7 \u2605 = '+esc(F.important)+'</p>';
+    h += '<button class="btn ghost small no-print" data-act="add-type" data-id="'+e.id+'">'+esc(F.addType)+'</button>';
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("trust")+'</p>';
+  return h;
+}
+function compTracking(){
+  const F = T.forms.tracking;
+  let h = '<h2>'+esc(F.title)+'</h2><p class="sub">'+esc(F.intro)+'</p>';
+  for(const e of state.entries.tracking){
+    h += '<div class="card">'+entryHead("tracking", e);
+    const line = (field, whoField, label)=> '<div class="checkline"><input type="checkbox" data-t="tracking" data-id="'+e.id+'" data-f="'+field+'"'+(e[field]?" checked":"")+'><span style="flex:1">'+esc(label)+'</span></div><input type="text" placeholder="'+esc(F.who)+'" data-t="tracking" data-id="'+e.id+'" data-f="'+whoField+'" value="'+esc(e[whoField]||"")+'">';
+    h += line("giving", "givingWho", F.giving);
+    h += line("receiving", "receivingWho", F.receiving);
+    h += line("nice", "niceWhat", F.nice);
+    h += '<label class="fl">'+esc(F.notes)+'</label><textarea data-t="tracking" data-id="'+e.id+'" data-f="notes">'+esc(e.notes||"")+'</textarea>';
+    h += '</div>';
+  }
+  h += '<p>'+addEntryBtn("tracking")+'</p>';
+  return h;
+}
+function compModule(key){
+  const M = T.modules[key];
+  let h = '<div class="module"><h3>'+esc(M.name)+'</h3><p>'+esc(M.intro)+'</p>';
+  h += '<h3 style="font-size:15px">'+esc(M.selfH)+'</h3><ul>'; for(const s of M.selfSP) h += '<li>\u201c'+esc(s)+'\u201d</li>'; h += '</ul>';
+  h += '<h3 style="font-size:15px">'+esc(M.othH)+'</h3><ul>'; for(const s of M.othSP) h += '<li>\u201c'+esc(s)+'\u201d</li>'; h += '</ul>';
+  h += '<h3 style="font-size:15px">'+esc(M.resH)+'</h3>'; for(const r of M.res) h += '<p class="res">'+esc(r)+'</p>';
+  h += '</div>';
+  return h;
+}
+function compReview(){
+  let h = '<h2>'+esc(T.s12.reviewTitle)+'</h2><p class="sub">'+esc(T.s12.reviewP)+'</p>';
+  const c = chartSVG();
+  h += c ? '<div class="card">'+c+'</div>' : '<div class="card"><p class="hint">'+esc(T.checkin.empty)+'</p></div>';
+  return h;
+}
+function compGoals(){
+  let h = '<h2>'+esc(T.s12.goalsTitle)+'</h2>';
+  h += '<div class="card">';
+  T.s12.goals.forEach((g, i)=>{ h += '<label class="fl">'+esc(g.label)+'</label><textarea placeholder="'+esc(g.ph)+'" data-goal="'+i+'">'+esc(state.goals[i]||"")+'</textarea>'; });
+  h += '</div>';
+  return h;
+}
+
+/* ---------- session view ---------- */
+function viewSession(n){
+  const s = T.sessions[n-1];
+  let h = '<h1>'+n+'. '+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+'</p><p>'+esc(s.intro)+'</p>';
+  h += '<div class="chips no-print"><button class="chip" data-act="goto" data-v="checkin">'+esc(T.common.openCheckin)+'</button><button class="chip" data-act="goto" data-v="log">'+esc(T.common.openLog)+'</button></div>';
+  h += '<h2>'+esc(T.common.keysTitle)+'</h2>';
+  s.keys.forEach((k, i)=>{ h += '<details class="key"'+(i===0?" open":"")+'><summary>'+esc(k.h)+'</summary><div class="kb"><p>'+esc(k.p)+'</p></div></details>'; });
+  for(const comp of PLAN[n]){
+    if(comp==="impact") h += compImpact("impact");
+    else if(comp==="impactFinal") h += compImpact("impactFinal");
+    else if(comp==="abc") h += compABC();
+    else if(comp==="eq") h += compEQ();
+    else if(comp==="tp") h += compTP();
+    else if(comp==="atw") h += compATW();
+    else if(comp==="trust") h += compTrust();
+    else if(comp==="tracking") h += compTracking();
+    else if(comp==="review") h += compReview();
+    else if(comp==="goals") h += compGoals();
+    else if(comp.indexOf("module:")===0) h += compModule(comp.slice(7));
+  }
+  const checks = state.checks[n] || [];
+  h += '<div class="card"><h3>'+esc(T.common.assignment)+'</h3>';
+  s.assign.forEach((a, i)=>{ h += '<div class="checkline"><input type="checkbox" data-check="'+n+'" data-i="'+i+'"'+(checks[i]?" checked":"")+'><span>'+esc(a)+'</span></div>'; });
+  h += '</div>';
+  return h;
+}
+
+/* ---------- binding ---------- */
+function setField(el){
+  const t = el.dataset.t, id = el.dataset.id, f = el.dataset.f;
+  if(!t || !id || !f) return;
+  const e = findEntry(t, id); if(!e) return;
+  let val = el.type==="checkbox" ? el.checked : el.value;
+  if(el.type==="range") val = parseInt(val, 10);
+  const i = el.dataset.i, k = el.dataset.k;
+  if(i !== undefined && k){ if(!Array.isArray(e[f])) e[f]=[]; if(!e[f][i]) e[f][i]={}; e[f][i][k] = val; }
+  else if(i !== undefined){ if(!Array.isArray(e[f])) e[f]=[]; e[f][i] = val; }
+  else e[f] = val;
+  if(el.type==="range"){ const v = el.parentElement.querySelector(".val"); if(v) v.textContent = el.dataset.t==="trust" ? String(val) : val+"%"; }
+  save();
+}
+function bindView(root){
+  root.addEventListener("input", onInput);
+  root.addEventListener("change", onChange);
+  root.addEventListener("click", onClick);
+}
+bindView(document.getElementById("view"));
+function onInput(ev){
+  const el = ev.target;
+  if(el.dataset.goal !== undefined){ state.goals[parseInt(el.dataset.goal,10)] = el.value; save(); return; }
+  if(el.id==="logNew") return;
+  if(el.dataset.t) setField(el);
+  if(el.dataset.t==="trust"){
+    const te = findEntry("trust", el.dataset.id);
+    const wrap = document.querySelector('[data-chart="'+el.dataset.id+'"]');
+    if(te && wrap) wrap.innerHTML = trustChart(te);
+  }
+  if(el.dataset.t==="impact"||el.dataset.t==="impactFinal"){
+    const e = findEntry(el.dataset.t, el.dataset.id);
+    const wcEl = document.querySelector('[data-wc="'+el.dataset.id+'"]');
+    if(e && wcEl) wcEl.textContent = (e.answers.join(" ").trim().match(/\S+/g)||[]).filter(Boolean).length;
+  }
+}
+function onChange(ev){
+  const el = ev.target;
+  if(el.dataset.check !== undefined){
+    const n = el.dataset.check, i = parseInt(el.dataset.i, 10);
+    if(!state.checks[n]) state.checks[n] = [];
+    state.checks[n][i] = el.checked; save(); renderSidebar(); return;
+  }
+  if(el.type==="radio"){
+    const wrap = el.closest(".scaleopts"); if(!wrap) return;
+    const t = wrap.dataset.t, id = wrap.dataset.id, i = wrap.dataset.i;
+    const e = findEntry(t, id); if(!e) return;
+    if(i==="difficulty") e.difficulty = parseInt(el.value, 10);
+    else e.answers[parseInt(i, 10)] = parseInt(el.value, 10);
+    $all("label", wrap).forEach(l=> l.classList.toggle("sel", l.querySelector("input")===el || (l.querySelector("input") && l.querySelector("input").checked)));
+    const tot = document.querySelector('[data-total="'+id+'"]'); if(tot) tot.textContent = measureTotal(e);
+    save(); return;
+  }
+  if(el.dataset.act==="log-toggle"){
+    const r = state.log.find(x=>x.id===el.dataset.id); if(r){ r.done = el.checked; save(); render(); }
+    return;
+  }
+  if(el.dataset.t && el.type==="checkbox") setField(el);
+}
+function onClick(ev){
+  const el = ev.target.closest("[data-act]"); if(!el) return;
+  const act = el.dataset.act;
+  if(act==="goto"){ view = {name: el.dataset.v, n: parseInt(el.dataset.n||"0")}; render(); window.scrollTo(0,0); return; }
+  if(act==="add-entry"){ const t = el.dataset.t; state.entries[t].push(newEntry(t)); save(); render(); return; }
+  if(act==="del-entry"){ if(confirm(T.common.confirmDelete)){ const t = el.dataset.t; state.entries[t] = state.entries[t].filter(e=>e.id!==el.dataset.id); save(); render(); } return; }
+  if(act==="add-emotion"){ const e = findEntry(el.dataset.t, el.dataset.id); if(e){ e[el.dataset.f].push({name:"",rate:0}); save(); render(); } return; }
+  if(act==="del-emotion"){ const e = findEntry(el.dataset.t, el.dataset.id); if(e){ e[el.dataset.f].splice(parseInt(el.dataset.i,10),1); save(); render(); } return; }
+  if(act==="add-type"){ const e = findEntry("trust", el.dataset.id); if(e){ e.types.push({name:"",important:false,rating:5}); save(); render(); } return; }
+  if(act==="del-type"){ const e = findEntry("trust", el.dataset.id); if(e){ e.types.splice(parseInt(el.dataset.i,10),1); save(); render(); } return; }
+  if(act==="star"){ const e = findEntry("trust", el.dataset.id); if(e){ const t = e.types[parseInt(el.dataset.i,10)]; t.important = !t.important; save(); render(); } return; }
+  if(act==="log-add"){ const inp = document.getElementById("logNew"); const txt = (inp.value||"").trim(); if(txt){ state.log.push({id: uid(), text: txt, done: false}); save(); render(); } return; }
+  if(act==="log-del"){ state.log = state.log.filter(r=>r.id!==el.dataset.id); save(); render(); return; }
+}
+
+/* ---------- export / import / misc ---------- */
+function doExport(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cpt-workbook-data.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 4000);
+}
+function doImportFile(file){
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const s = JSON.parse(rd.result);
+      if(!s || typeof s!=="object" || !s.entries) throw new Error("bad");
+      if(!confirm(T.common.importConfirm)) return;
+      const b = blankState();
+      for(const k of Object.keys(b.entries)) if(Array.isArray(s.entries[k])) b.entries[k] = s.entries[k];
+      if(Array.isArray(s.log)) b.log = s.log;
+      if(s.checks) b.checks = s.checks;
+      if(Array.isArray(s.goals)) b.goals = s.goals;
+      state = b; save(); render();
+      alert(T.common.importOk);
+    }catch(e){ alert(T.common.importBad); }
+  };
+  rd.readAsText(file);
+}
+function init(){
+  const th = localStorage.getItem("cptwb-theme");
+  if(th) document.documentElement.dataset.theme = th;
+  const tb = document.getElementById("topBtn");
+  tb.innerHTML = ICONS.top;
+  tb.title = T.nav.top;
+  tb.onclick = ()=> window.scrollTo({top:0, behavior:"smooth"});
+  window.addEventListener("scroll", ()=>{ tb.classList.toggle("show", window.scrollY > 420); }, {passive:true});
+  document.getElementById("importFile").addEventListener("change", (ev)=>{ if(ev.target.files[0]) doImportFile(ev.target.files[0]); ev.target.value = ""; });
+  document.addEventListener("keydown", (ev)=>{ if(ev.key==="Enter" && ev.target && ev.target.id==="logNew"){ ev.preventDefault(); const b = document.querySelector('[data-act="log-add"]'); if(b) b.click(); } });
+  window.addEventListener("beforeprint", ()=> $all("details.key").forEach(d=>{ d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; }));
+  window.addEventListener("afterprint", ()=> $all("details.key").forEach(d=>{ d.open = d.dataset.wasOpen === "1"; }));
+  const dl = document.createElement("datalist"); dl.id = "emotions";
+  dl.innerHTML = T.emotionsList.map(e=>'<option value="'+esc(e)+'">').join("");
+  document.body.appendChild(dl);
+  render();
+}
+init();
+</script>
+</body>
+</html>
